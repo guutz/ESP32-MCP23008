@@ -159,6 +159,31 @@ esp_err_t mcp23008_read_interrupt_control ( mcp23008_t *mcp, uint8_t *intr )
 
 // --------------------------------------------------------------------
 
+esp_err_t mcp23008_set_interrupt_config ( mcp23008_t *mcp, uint8_t iocon ) {
+    if (!mcp) return ESP_ERR_INVALID_ARG;
+    // Only ODR & INTPOL bits
+    if (iocon > 6) return ESP_ERR_INVALID_ARG;
+
+    uint8_t current_iocon;
+    esp_err_t ret = mcp23008_read_reg  (mcp, MCP23008_IOCON, &current_iocon );
+    if (ret != ESP_OK) {
+        ESP_LOGE(TAG, "Failed to read IOCON (0x%X)", ret);
+        return ret;
+    }
+
+    // Clear & set specific bits
+    current_iocon &= ~(0b110);
+    current_iocon |= iocon & (0b110);
+
+    ret = mcp23008_write_reg ( mcp, MCP23008_IOCON, current_iocon );
+    if (ret != ESP_OK) {
+        ESP_LOGE(TAG, "Failed to write IOCON (0x%X)", ret);
+    }
+    return ret;
+}
+
+// --------------------------------------------------------------------
+
 esp_err_t mcp23008_read_interrupt_reg ( mcp23008_t *mcp, uint8_t *intr )
 {
     return mcp23008_read_reg ( mcp, MCP23008_INTF, intr ) ;

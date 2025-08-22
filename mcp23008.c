@@ -1,12 +1,12 @@
 /**
  *
  * ESP32 driver for the MCP23008 I2C GPIO expander
- * 
+ *
  * For use with the ESP-IDF build framework; the I2C communication
  * is handled by the i2c_manager component.
  *
  * @author Alan K. Duncan
- * 
+ *
  * @author Jakub Prikner <jakub.prikner@gmail.com>
  * https://www.prikner.net
  *
@@ -46,8 +46,8 @@ static esp_err_t mcp23008_read_reg ( mcp23008_t *mcp, uint8_t reg, uint8_t *d )
     // The i2c_manager_read function expects a pointer to a buffer (uint8_t *buffer).
     // 'd' is already a uint8_t*, so we pass 'd' directly.
     esp_err_t ret = i2c_manager_read ( mcp -> port, mcp -> address, reg, d, 1 ) ;
-    
-	if ( ret != ESP_OK ) 
+
+	if ( ret != ESP_OK )
 	{
         ESP_LOGE(TAG, "Failed to read from MCP23008 reg 0x%02x, addr 0x%x, error: %s", reg, mcp->address, esp_err_to_name(ret));
         // No vTaskDelay here if read failed
@@ -68,7 +68,7 @@ static esp_err_t mcp23008_write_reg ( mcp23008_t *mcp, uint8_t reg, uint8_t d )
     // For i2c_manager_write, the buffer is const uint8_t*, so passing &d (address of the byte value) is correct.
 	esp_err_t ret = i2c_manager_write ( mcp -> port, mcp -> address, reg, &d, 1 ) ;
 
-	if ( ret != ESP_OK ) 
+	if ( ret != ESP_OK )
 	{
         ESP_LOGE(TAG, "Failed to write to MCP23008 reg 0x%02x, addr 0x%x, value 0x%02x, error: %s", reg, mcp->address, d, esp_err_to_name(ret));
 	}

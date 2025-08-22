@@ -94,7 +94,6 @@ esp_err_t mcp23008_wrapper_write_pin(mcp23008_t *mcp, MCP23008_NamedPin pin, boo
 
     // The mcp23008_port_set_bit and mcp23008_port_clear_bit functions in your
     // driver already read the current port state, modify it, and write it back.
-    // They also update mcp->current.
     esp_err_t ret;
     if (value) {
         ret = mcp23008_port_set_bit(mcp, (uint8_t)pin);
@@ -128,7 +127,7 @@ esp_err_t mcp23008_wrapper_toggle_pin(mcp23008_t *mcp, MCP23008_NamedPin pin) {
     if (pin > 7) return ESP_ERR_INVALID_ARG;
 
     // The mcp23008_toggle_bit function in your driver already reads the current
-    // port state, modifies it, and writes it back. It also updates mcp->current.
+    // port state, modifies it, and writes it back.
     esp_err_t ret = mcp23008_toggle_bit(mcp, (uint8_t)pin);
     if (ret != ESP_OK) {
         ESP_LOGE(TAG_WRAPPER, "Failed to toggle pin %d (0x%X)", pin, ret);

@@ -31,11 +31,6 @@
 
 #define CHECK_ARG(VAL) do { if (!(VAL)) return ESP_ERR_INVALID_ARG; } while (0)
 
-#define ACK_CHECK_EN  0x1      /*!< I2C master will check ack from slave*/
-#define ACK_CHECK_DIS 0x0      /*!< I2C master will not check ack from slave */
-#define ACK_VAL       0x0      /*!< I2C ack value */
-#define NACK_VAL      0x1      /*!< I2C nack value */
-
 static const char *TAG = "MCP23008" ;
 
 // ====================================================================
@@ -55,7 +50,7 @@ static esp_err_t mcp23008_read_reg ( mcp23008_t *mcp, uint8_t reg, uint8_t *d )
 	}
     // FIXME: This delay is suspicious. Remove or justify.
     // A 30ms delay for every I2C read register operation is unusually long for MCP23008.
-    // vTaskDelay ( 30 / portTICK_RATE_MS ) ; 
+    // vTaskDelay ( 30 / portTICK_PERIOD_MS ) ;
 
     return ret ; // Return the status from i2c_manager_read
 }

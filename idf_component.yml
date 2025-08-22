@@ -1,0 +1,9 @@
+version: "1.0.0"
+license: "MIT"
+description: ESP32 component for the MCP23008 I2C GPIO expander.
+url: https://github.com/guutz/ESP32-MCP23008
+dependencies:
+  idf: ">=4.0"
+
+  i2c_manager:
+    git: "https://github.com/ysard/i2c_manager"

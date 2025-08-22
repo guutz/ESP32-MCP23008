@@ -178,8 +178,20 @@ esp_err_t mcp23008_set_interrupt_control ( mcp23008_t *mcp, uint8_t intr ) ;
 // --------------------------------------------------------------------
 
 /**
- * @brief Reads the interrupt flag register 
- * Flags the GPIO that caused the interrupt 
+ * @brief Sets interrupt open-drain (ODR) and polarity (INTPOL) status
+ * Used to configure INT pin active high or low, as push-pull or
+ * open-drain output.
+ * @param mcp Pointer to the device structure
+ * @param iocon Interrupt configuration flags
+ * @return 'ESP_OK' on success
+*/
+esp_err_t mcp23008_set_interrupt_config( mcp23008_t *mcp, uint8_t iocon );
+
+// --------------------------------------------------------------------
+
+/**
+ * @brief Reads the interrupt flag register
+ * Flags the GPIO that caused the interrupt
  * @param mcp Pointer to the device structure
  * @param d Pointer to 8 bit integer to hold interrupt GPIO flags
  * @return 'ESP_OK' on success
